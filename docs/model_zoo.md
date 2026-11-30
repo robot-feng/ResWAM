@@ -28,7 +28,14 @@ For methods and exact evaluation protocols, see the [VLAct paper](https://arxiv.
 and [repository](https://github.com/starVLA/VLAct). If you use these artifacts or results, please use
 the [VLAct citation](../README.md#citation).
 
+## ResWAM LIBERO checkpoint
+
+| Model | LIBERO average | Weights |
+| --- | --- | --- |
+| QwenResidualWorldInverseV2, residual + current features | 96.65% (1,933/2,000) | [checkpoints/libero_residual_plus_current](../checkpoints/libero_residual_plus_current) |
+
 ## Available Finetuning Checkpoints
+
 
 | Model | Description | WidowX | Link |
 | --- | --- | --- | --- |

@@ -2,7 +2,7 @@
 
 from typing import Any
 
-from examples.LIBERO.train_files.data_registry.data_config import (
+from examples.simBenchmarks.LIBERO.train_files.data_registry.data_config import (
     DATASET_NAMED_MIXTURES as OFFICIAL_LIBERO_MIXTURES,
     Libero4in1DataConfig,
 )

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-STARVLA_DIR="${STARVLA_DIR:-$(cd "$(dirname "$0")/../.." && pwd)}"
-exec bash "${STARVLA_DIR}/examples/LIBERO/data_preparation.sh" "$@"
+export STARVLA_DIR="${STARVLA_DIR:-$(cd "$(dirname "$0")/../.." && pwd)}"
+exec bash "${STARVLA_DIR}/examples/simBenchmarks/LIBERO/data_preparation.sh" "$@"

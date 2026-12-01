@@ -1,12 +1,12 @@
 # LIBERO World
 
-这是官方 `examples/LIBERO` 的残差世界模型增量层。常规数据准备和仿真评估入口保持同名，并直接委托给官方实现；自定义代码只负责动态未来帧、残差世界模型训练以及离线世界模型评估。
+这是官方 `examples/simBenchmarks/LIBERO` 的残差世界模型增量层。常规数据准备和仿真评估入口保持同名，并直接委托给官方实现；自定义代码只负责动态未来帧、残差世界模型训练以及离线世界模型评估。已发布的 96.65% 权重、环境依赖和复现命令见仓库首页 [ResWAM 说明](../../README.md#reswam-libero)。
 
 ## 公平对比原则
 
 训练启动时会按顺序合并：
 
-1. `examples/LIBERO/train_files/starvla_cotrain_libero.yaml`（官方基线）；
+1. `examples/simBenchmarks/LIBERO/train_files/starvla_cotrain_libero.yaml`（官方基线）；
 2. `examples/LIBERO_World/train_files/starvla_qwen_residual_world.yaml`（仅自定义项）；
 3. 与官方训练脚本一致的 CLI 运行参数。
 
@@ -18,7 +18,7 @@
 DEST=/path/to/data bash examples/LIBERO_World/data_preparation.sh
 ```
 
-该命令直接运行官方 `examples/LIBERO/data_preparation.sh`。
+该命令直接运行官方 `examples/simBenchmarks/LIBERO/data_preparation.sh`。发布配置使用的数据根目录是 `playground/Datasets/libero`，下载脚本默认链接到 `playground/Datasets/LEROBOT_LIBERO_DATA`，复现这条权重时把后者再链到前者。
 
 ## 四卡训练
 
@@ -91,7 +91,7 @@ TASK_SUITE_NAME=libero_10 NUM_TRIALS_PER_TASK=50 \
 bash examples/LIBERO_World/eval_files/eval_libero.sh
 ```
 
-两个脚本直接委托官方 `examples/LIBERO/eval_files`，所以仿真协议、动作后处理和成功率口径完全相同。
+两个脚本直接委托官方 `examples/simBenchmarks/LIBERO/eval_files`，所以仿真协议、动作后处理和成功率口径完全相同。加载已发布权重时，`CKPT` 必须是 `.../<run>/checkpoints/pytorch_model.pt`，`config.yaml` 与 `dataset_statistics.json` 放在 `<run>/` 下。
 
 ### 推理 horizon 对照
 
